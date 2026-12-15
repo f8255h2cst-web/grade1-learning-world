@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6ecdf3">
+<title>โลกแห่งการเรียนรู้ ป.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#29445e;--blue:#65c7ed;--pink:#ff9fbd;--yellow:#ffdb70;--green:#79d4a8;--purple:#b4a2f5;--orange:#ffad70;--paper:#fffdf8}
+*{box-sizing:border-box}body{margin:0;font-family:Anuphan,system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#e5f7ff,#fff2f5 52%,#fff8df);min-height:100vh}button{font:inherit;cursor:pointer}.wrap{max-width:1080px;margin:auto;padding:20px}
+.hero{position:relative;overflow:hidden;text-align:center;padding:32px 18px 26px;border:5px solid white;border-radius:30px;background:linear-gradient(120deg,#9de1f6,#c9c0ff 55%,#ffd1df);box-shadow:0 12px 35px #476d8b18}
+.hero:before,.hero:after{content:"✦";position:absolute;font-size:42px;color:#fff8b5;opacity:.9}.hero:before{left:7%;top:20px}.hero:after{right:8%;bottom:22px}
+.mascot{font-size:65px;line-height:1.2}.hero h1{font-size:clamp(27px,5vw,43px);margin:8px 0 4px;color:#31527c;font-weight:800}.hero p{margin:0;color:#476687;font-size:16px}
+.pill{display:inline-block;background:#ffffffc9;border-radius:30px;padding:7px 16px;margin-top:13px;font-size:13px;font-weight:800;color:#5a6594}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 4px 14px}.section-head h2{font-size:24px;margin:0}.section-head p{margin:0;color:#71869b;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.subject{border:3px solid white;border-radius:23px;padding:18px;text-align:left;min-height:205px;box-shadow:0 8px 22px #456b8812;transition:.18s;display:flex;flex-direction:column;align-items:flex-start;color:var(--ink)}
+.subject:hover{transform:translateY(-4px);box-shadow:0 13px 25px #456b8820}.subject .emoji{font-size:48px}.subject h3{font-size:19px;margin:8px 0 3px}.subject p{font-size:13px;margin:0 0 13px;color:#61758b;line-height:1.5}.subject .go{margin-top:auto;font-weight:800;font-size:13px;background:#ffffffb8;padding:7px 13px;border-radius:20px}
+.c1{background:#fff0cb}.c2{background:#dff5ff}.c3{background:#e0f8e9}.c4{background:#ffe6dc}.c5{background:#e8e4ff}.c6{background:#ffe3ee}
+.note{margin:20px 2px;padding:15px 18px;background:#ffffffb8;border:2px dashed #c9d9e8;border-radius:18px;font-size:14px;line-height:1.7}
+.hidden{display:none!important}.panel{max-width:760px;margin:24px auto;background:white;border:4px solid white;border-radius:27px;padding:22px;box-shadow:0 12px 35px #456b8818}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tag{background:#eff8ff;color:#4d7ca0;padding:8px 13px;border-radius:13px;font-weight:800;font-size:13px}.back{border:2px solid #d8e7f2;background:#f7fbff;color:#47708e;border-radius:24px;padding:9px 15px;font-weight:700}
+.bar{height:11px;background:#edf1f5;border-radius:20px;overflow:hidden;margin:15px 0 22px}.bar>div{height:100%;width:0;background:linear-gradient(90deg,#62c8ed,#91d9ad,#b4a2f5);transition:width .25s}
+.qnum{display:inline-block;background:#fff2d1;color:#a87529;padding:6px 13px;border-radius:10px;font-size:13px;font-weight:800;margin-bottom:10px}.question{font-size:clamp(20px,4vw,26px);line-height:1.55;margin:0 0 19px}.answers{display:grid;gap:11px}.answer{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:13px 15px;border:2px solid #e1ebf3;background:#f8fcff;border-radius:16px;color:#304d68;font-size:16px;font-weight:600;line-height:1.5}.answer:hover:not(:disabled){border-color:#a9b7ed;background:#f8f6ff}.letter{flex:0 0 31px;height:31px;border-radius:10px;background:#e7edff;display:grid;place-items:center;font-weight:800;color:#5d68a0}.answer:disabled{opacity:1;cursor:default}.answer.correct{border-color:#5bc492;background:#edfff5;color:#20794f}.answer.correct .letter{background:#c8f2dc;color:#20794f}.answer.wrong{border-color:#ed8585;background:#fff1f1;color:#a94343}.answer.wrong .letter{background:#ffdada;color:#a94343}
+.feedback{display:none;margin-top:16px;padding:14px 16px;border-radius:15px;line-height:1.7;font-weight:700}.feedback.show{display:block}.feedback.good{background:#eafff2;color:#20794f}.feedback.bad{background:#fff1ed;color:#a64e39}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:19px}.btn{border:0;border-radius:30px;padding:12px 22px;font-weight:800;background:linear-gradient(100deg,#55b9e8,#8b9be9);color:white;box-shadow:0 4px 0 #6484b5}.btn:active{transform:translateY(2px);box-shadow:none}.btn.soft{background:#f3f8fc;color:#52758e;border:2px solid #dceaf3;box-shadow:none}
+.result{text-align:center;padding:12px}.result .big{font-size:70px}.result h2{font-size:29px;margin:5px}.scorebubble{width:145px;height:145px;border-radius:50%;margin:18px auto;background:linear-gradient(140deg,#ffe17b,#a9def3);display:grid;place-content:center;box-shadow:0 6px 0 #94c4d8}.scorebubble strong{font-size:40px}.stars{font-size:32px;margin:10px}.muted{color:#71869b}.footer{text-align:center;color:#7b91a4;font-size:12px;padding:22px 8px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.wrap{padding:11px}.hero{padding:25px 12px}.grid{grid-template-columns:1fr}.subject{min-height:155px}.panel{padding:16px}.section-head{align-items:flex-start;flex-direction:column}.question{font-size:20px}.answer{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="mascot">🧸📚🌈</div>
+  <h1>โลกแห่งการเรียนรู้ ป.1</h1>
+  <p>Grade 1 Learning World • เรียนสนุก เล่นเพลิน เก่งขึ้นทุกวัน</p>
+  <div class="pill">⭐ เลือกวิชาที่ชอบ แล้วออกผจญภัยกันเลย! ⭐</div>
+</header>
+
+<main id="home">
+  <div class="section-head"><div><h2>🎮 เลือกเกมที่อยากเล่น</h2><p>มีเกมให้เลือกทั้งหมด 6 วิชา</p></div><p>แตะการ์ดเพื่อเริ่มเล่น</p></div>
+  <div class="grid">
+    <button class="subject c1" onclick="openGame('math')"><span class="emoji">✏️📏</span><h3>คณิตศาสตร์</h3><p>ร้านเครื่องเขียนและนักสำรวจระยะทาง</p><span class="go">เริ่มเล่นเกม →</span></button>
+    <button class="subject c2" onclick="openGame('science')"><span class="emoji">🧪🔬</span><h3>วิทยาศาสตร์และเทคโนโลยี</h3><p>ห้องทดลองจิ๋วของนักประดิษฐ์</p><span class="go">เริ่มเล่นเกม →</span></button>
+    <button class="subject c3" onclick="openGame('social')"><span class="emoji">🌳🌏</span><h3>สังคมศึกษา</h3><p>พิทักษ์โลกสีเขียวและชุมชนน่าอยู่</p><span class="go">เริ่มเล่นเกม →</span></button>
+    <button class="subject c4" onclick="openGame('health')"><span class="emoji">🦸⚽</span><h3>สุขศึกษาและพลศึกษา</h3><p>ซูเปอร์ฮีโร่สุขภาพดีและสนามกีฬา</p><span class="go">เริ่มเล่นเกม →</span></button>
+    <button class="subject c5" onclick="openGame('history')"><span class="emoji">🌏✈️</span><h3>ประวัติศาสตร์</h3><p>ทริปท่องอาเซียนกับเพื่อนบ้าน</p><span class="go">เริ่มเล่นเกม →</span></button>
+    <button class="subject c6" onclick="openGame('english')"><span class="emoji">🏙️🔤</span><h3>ภาษาอังกฤษ</h3><p>ผจญภัยในเมืองคำศัพท์ English Town</p><span class="go">เริ่มเล่นเกม →</span></button>
+  </div>
+  <div class="note">💡 <b>วิธีเล่น:</b> เลือกวิชา อ่านคำถาม แล้วกดคำตอบ ก / ข / ค เมื่อเลือกแล้วระบบจะแสดงผลทันที จากนั้นกด “ข้อต่อไป” จนครบ 10 ข้อเพื่อดูคะแนนของตัวเอง</div>
+</main>
+
+<section id="gamePanel" class="panel hidden">
+  <div class="topline"><div class="tag" id="subjectTag">📘 วิชา</div><button class="back" onclick="goHome()">← กลับเมนูวิชา</button></div>
+  <div class="topline" style="margin-top:13px"><div class="tag" id="count">ข้อ 1 / 10</div><div class="tag" id="score">⭐ คะแนน 0</div></div>
+  <div class="bar"><div id="progress"></div></div>
+  <div id="quizArea">
+    <div class="qnum" id="mission">ภารกิจที่ 1</div>
+    <h2 class="question" id="question"></h2>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="actions"><span></span><button class="btn hidden" id="next" onclick="nextQuestion()">ข้อต่อไป →</button></div>
+  </div>
+  <div id="resultArea" class="result hidden">
+    <div class="big" id="resultEmoji">🏆</div><h2 id="resultTitle">เก่งมาก!</h2>
+    <div class="scorebubble"><strong id="finalScore">0/10</strong><span>คะแนน</span></div>
+    <div class="stars" id="stars">⭐⭐⭐</div><p id="resultText"></p>
+    <div class="actions" style="justify-content:center"><button class="btn" onclick="restartGame()">🔄 เล่นวิชานี้อีกครั้ง</button><button class="btn soft" onclick="goHome()">🏠 เลือกวิชาอื่น</button></div>
+  </div>
+</section>
+<div class="footer">🌈 โลกแห่งการเรียนรู้ ป.1 • สร้างขึ้นเพื่อการเรียนรู้อย่างสนุกสนาน</div>
+</div>
+
+<script>
+const bank = {
+math:{title:"✏️ คณิตศาสตร์ — ร้านเครื่องเขียนและนักสำรวจระยะทาง",items:[
+["15 - 6 มีค่าเท่ากับเท่าไร",["8","9","10"],1,"15 ลบ 6 ได้ 9"],
+["มีดินสอ 18 แท่ง แจกเพื่อนไป 7 แท่ง เหลือกี่แท่ง",["10 แท่ง","11 แท่ง","12 แท่ง"],1,"18 ลบ 7 เหลือ 11 แท่ง"],
+["ข้อใดมีผลลบเท่ากับ 12",["20 - 8","19 - 6","17 - 4"],0,"20 ลบ 8 เท่ากับ 12"],
+["ถ้าต้องการวัดความยาวของสมุด ควรใช้อุปกรณ์ใด",["ไม้บรรทัด","ตาชั่ง","นาฬิกา"],0,"ไม้บรรทัดใช้วัดความยาว"],
+["การวัดความยาวด้วยไม้บรรทัด ควรเริ่มวัดที่เลขใด",["0","1","10"],0,"ควรเริ่มต้นที่เลข 0"],
+["เชือกยาว 12 เซนติเมตร ตัดออก 4 เซนติเมตร เหลือยาวเท่าไร",["6 เซนติเมตร","8 เซนติเมตร","16 เซนติเมตร"],1,"12 ลบ 4 เหลือ 8 เซนติเมตร"],
+["ข้อใดเป็นการวัดความสูง",["วัดความสูงของต้นไม้หรือเสาธง","วัดระยะทางจากบ้านไปโรงเรียน","วัดความกว้างของกระดาษ"],0,"ความสูงคือระยะจากด้านล่างขึ้นไปด้านบน"],
+["ระยะทางจากบ้านไปโรงเรียน 25 เมตร และจากบ้านไปตลาด 10 เมตร ข้อใดไกลกว่า",["โรงเรียนไกลกว่า 15 เมตร","ตลาดไกลกว่า 15 เมตร","ระยะทางเท่ากัน"],0,"25 เมตร มากกว่า 10 เมตร อยู่ 15 เมตร"],
+["30 - 14 มีค่าเท่ากับเท่าไร",["14","16","18"],1,"30 ลบ 14 ได้ 16"],
+["ริบบิ้นยาว 20 เซนติเมตร ตัดออก 9 เซนติเมตร เหลือเท่าไร",["11 เซนติเมตร","12 เซนติเมตร","29 เซนติเมตร"],0,"20 ลบ 9 เหลือ 11 เซนติเมตร"]
+]},
+science:{title:"🧪 วิทยาศาสตร์ — ห้องทดลองจิ๋วของนักประดิษฐ์",items:[
+["ยางลบทำมาจากวัสดุใด",["ยาง","โลหะ","แก้ว"],0,"ยางเป็นวัสดุที่นำมาทำยางลบ"],
+["วัสดุใดมีความยืดหยุ่น",["หนังยาง","ก้อนหิน","แผ่นกระเบื้อง"],0,"หนังยางยืดและกลับคืนรูปได้"],
+["แก้วน้ำมีสมบัติอย่างไร",["แข็งและโปร่งใส แต่แตกหักง่าย","อ่อนนุ่มและยืดหยุ่นได้","บิดงอได้ง่ายเหมือนผ้า"],0,"แก้วมีความแข็งและโปร่งใส แต่แตกได้"],
+["วัสดุที่ใช้ทำของเล่นควรมีลักษณะอย่างไร",["ปลอดภัย ไม่คม และเหมาะกับการใช้งาน","แตกหักง่ายและมีกลิ่นแรง","ลื่นและหนักเกินไปสำหรับเด็ก"],0,"ของเล่นควรปลอดภัยและเหมาะกับวัย"],
+["เสียงเกิดขึ้นได้อย่างไร",["การสั่นสะเทือนของวัตถุ","แสงสว่างกระทบวัตถุ","วัตถุหยุดนิ่ง"],0,"เสียงเกิดจากการสั่นสะเทือน"],
+["อวัยวะใดใช้ในการฟังเสียง",["หู","ตา","จมูก"],0,"หูเป็นอวัยวะที่ใช้รับฟังเสียง"],
+["เรามองเห็นสิ่งต่าง ๆ ได้เมื่อมีสิ่งใด",["แสง","เสียง","กลิ่น"],0,"แสงช่วยให้เรามองเห็นสิ่งต่าง ๆ"],
+["วัสดุใดดูดซับน้ำได้ดี",["ผ้าขนหนู","ถุงพลาสติก","แผ่นกระจก"],0,"ผ้าขนหนูดูดซับน้ำได้"],
+["เมื่อออกไปกลางแดดจัด ควรทำอย่างไร",["สวมหมวกหรือกางร่ม","จ้องดวงอาทิตย์","ถอดรองเท้าเดินบนพื้นร้อน"],0,"หมวกหรือร่มช่วยป้องกันแสงแดด"],
+["ข้อใดเป็นการใช้เทคโนโลยีอย่างปลอดภัย",["ใช้คอมพิวเตอร์โดยมีผู้ใหญ่ดูแล","บอก密码ให้คนแปลกหน้า","เล่นหน้าจอจนดึกทุกคืน"],0,"ควรใช้อุปกรณ์ดิจิทัลอย่างเหมาะสมและมีผู้ใหญ่ดูแล"]
+]},
+social:{title:"🌳 สังคมศึกษา — พิทักษ์โลกสีเขียวและชุมชนน่าอยู่",items:[
+["สถานที่ใดเป็นสถานที่สำคัญในชุมชน",["โรงเรียน","ทะเลทราย","ดวงจันทร์"],0,"โรงเรียนเป็นสถานที่สำคัญสำหรับการเรียนรู้ในชุมชน"],
+["ใครมีหน้าที่ช่วยดูแลความสะอาดในชุมชน",["ทุกคนในชุมชน","เฉพาะเด็กเท่านั้น","ไม่มีใครต้องรับผิดชอบ"],0,"ทุกคนควรช่วยกันรักษาความสะอาด"],
+["เมื่อพบขยะบนพื้น ควรทำอย่างไร",["เก็บไปทิ้งในถังขยะ","เตะไปข้างทาง","ทิ้งเพิ่มอีก"],0,"ควรทิ้งขยะลงถังให้ถูกที่"],
+["การข้ามถนนอย่างปลอดภัยควรทำอย่างไร",["ข้ามทางม้าลายและมองรถก่อน","วิ่งข้ามถนนทันที","เล่นโทรศัพท์ขณะข้าม"],0,"ควรใช้ทางม้าลายและระมัดระวังรถ"],
+["ข้อใดเป็นการประหยัดน้ำ",["ปิดก๊อกน้ำเมื่อไม่ใช้","เปิดน้ำทิ้งไว้","เล่นน้ำเป็นเวลานาน"],0,"ปิดก๊อกเมื่อไม่ใช้ช่วยประหยัดน้ำ"],
+["ต้นไม้มีประโยชน์อย่างไร",["ให้ร่มเงาและช่วยให้อากาศสดชื่น","ทำให้ไม่มีอากาศ","ทำให้แม่น้ำแห้ง"],0,"ต้นไม้ให้ร่มเงาและช่วยดูแลสิ่งแวดล้อม"],
+["เมื่อพบเพื่อนที่แตกต่างจากเรา ควรทำอย่างไร",["เคารพและเป็นมิตรต่อกัน","ล้อเลียนเพื่อน","ไม่ยอมเล่นด้วย"],0,"เราควรเคารพความแตกต่างของผู้อื่น"],
+["ข้อใดเป็นการช่วยรักษาสิ่งแวดล้อม",["คัดแยกขยะก่อนทิ้ง","ทิ้งขยะลงแม่น้ำ","เผาขยะทุกชนิด"],0,"การคัดแยกขยะช่วยให้จัดการขยะได้เหมาะสม"],
+["ใครเป็นบุคคลที่ช่วยดูแลความปลอดภัยในชุมชน",["ตำรวจ","นักร้อง","นักวาดภาพ"],0,"ตำรวจมีหน้าที่ดูแลความสงบและความปลอดภัย"],
+["การอยู่ร่วมกันในชุมชนอย่างมีความสุขควรทำอย่างไร",["มีน้ำใจ ช่วยเหลือ และเคารพกติกา","ทะเลาะกันเสมอ","ไม่สนใจผู้อื่น"],0,"การมีน้ำใจและเคารพกติกาทำให้ชุมชนน่าอยู่"]
+]},
+health:{title:"🦸 สุขศึกษาและพลศึกษา — ซูเปอร์ฮีโร่สุขภาพดีและสนามกีฬา",items:[
+["การดูแลสุขภาพเบื้องต้นที่ควรทำทุกวันคือข้อใด",["ล้างมือให้สะอาดและนอนหลับพักผ่อนให้เพียงพอ","กินขนมแทนข้าวทุกมื้อ","เล่นเกมดึกทุกคืน"],0,"การล้างมือและนอนหลับให้เพียงพอช่วยให้ร่างกายแข็งแรง"],
+["ข้อใดเป็นอาการเจ็บป่วยที่พบได้บ่อยในเด็ก",["เป็นไข้ ตัวร้อน หรือปวดท้อง","กระดูกหักจากอุบัติเหตุทางรถยนต์","โรคหัวใจวายเฉียบพลัน"],0,"อาการไข้ ตัวร้อน และปวดท้องเป็นอาการที่เด็กอาจพบได้บ่อย"],
+["เมื่อมีอาการตัวร้อนหรือรู้สึกไม่สบาย ควรทำอย่างไร",["บอกพ่อแม่หรือผู้ปกครอง และพักผ่อน","ปิดบังไว้เพราะกลัวไม่ได้ไปเที่ยว","วิ่งเล่นตากลมให้หายเอง"],0,"เมื่อไม่สบายควรบอกผู้ใหญ่ที่ไว้ใจและพักผ่อน"],
+["การเล่นแบบใดที่อาจก่อให้เกิดอันตรายได้ง่าย",["วิ่งผลักกันใกล้บันไดหรือขอบโต๊ะ","วิ่งวอร์มร่างกายในสนามโล่ง","เล่นกีฬาตามกติกา"],0,"การผลักกันใกล้บันไดหรือขอบโต๊ะอาจทำให้บาดเจ็บ"],
+["ก่อนออกกำลังกายหรือเล่นกีฬา ควรทำสิ่งใดก่อนเสมอ",["อบอุ่นร่างกาย (วอร์มอัพ)","กินอาหารให้อิ่มจัด","นอนหลับทันที"],0,"การอบอุ่นร่างกายช่วยเตรียมกล้ามเนื้อ"],
+["หลังออกกำลังกายเสร็จ ควรปฏิบัติอย่างไร",["ผ่อนคลายกล้ามเนื้อและดื่มน้ำสะอาด","อาบน้ำเย็นจัดทันทีขณะเหงื่อท่วม","นั่งนิ่ง ๆ ตากแอร์เย็นจัดทันที"],0,"หลังออกกำลังกายควรผ่อนคลายกล้ามเนื้อและดื่มน้ำ"],
+["การล้างมือด้วยสบู่และน้ำสะอาดช่วยป้องกันโรคใดได้",["โรคท้องร่วงหรือโรคติดต่อจากการสัมผัส","สายตาสั้น","ฟันผุจากการแปรงฟัน"],0,"การล้างมือช่วยชะล้างเชื้อโรคและลดโอกาสเกิดโรคท้องร่วง"],
+["หากเพื่อนหกล้มแผลถลอกขณะเล่นด้วยกัน ควรทำอย่างไร",["รีบแจ้งคุณครูหรือผู้ใหญ่เพื่อทำแผล","หัวเราะเยาะเพื่อน","เอาดินพอกแผล"],0,"ควรแจ้งคุณครูหรือผู้ใหญ่ให้ช่วยดูแลบาดแผล"],
+["การเล่นกีฬาเป็นกลุ่มมีประโยชน์ต่อพลศึกษาอย่างไร",["ฝึกการทำงานร่วมกัน รู้แพ้ รู้ชนะ รู้อภัย","ทำให้เล่นคนเดียวได้เก่งขึ้นเท่านั้น","ทำให้ไม่ต้องปฏิบัติตามกติกา"],0,"กีฬาเป็นทีมช่วยฝึกความสามัคคีและการเคารพกติกา"],
+["ข้อใดเป็นพฤติกรรมที่ดีต่อสุขภาพฟัน",["แปรงฟันอย่างน้อยวันละ 2 ครั้ง และลดขนมหวาน","กัดของแข็งแทนกรรไกร","กินลูกอมก่อนนอนทุกวัน"],0,"ควรแปรงฟันวันละ 2 ครั้งและลดขนมหวาน"]
+]},
+history:{title:"🌏 ประวัติศาสตร์ — ทริปท่องอาเซียนกับเพื่อนบ้าน",items:[
+["อาเซียน (ASEAN) คืออะไร",["สมาคมประชาชาติแห่งเอเชียตะวันออกเฉียงใต้","องค์การอนามัยโลก","สหประชาชาติ"],0,"อาเซียนเป็นสมาคมของประเทศในภูมิภาคเอเชียตะวันออกเฉียงใต้"],
+["ประเทศไทยเป็นสมาชิกของอาเซียนหรือไม่",["เป็น","ไม่เป็น","เคยเป็นแต่ลาออกแล้ว"],0,"ประเทศไทยเป็นหนึ่งในสมาชิกผู้ก่อตั้งอาเซียน"],
+["ธงอาเซียนมีสีพื้นเป็นสีใด",["สีน้ำเงิน","สีเขียว","สีเหลือง"],0,"ธงอาเซียนมีพื้นสีน้ำเงิน"],
+["สัญลักษณ์ตรงกลางธงอาเซียนคือภาพใด",["รวงข้าวสีเหลืองมัดรวมกัน","พระอาทิตย์สีแดง","ช้างสามเศียร"],0,"ตรงกลางธงเป็นรวงข้าวสีเหลือง 10 รวงมัดรวมกัน"],
+["รวงข้าวบนธงอาเซียนสื่อถึงความหมายใด",["ความใฝ่ฝันของประเทศสมาชิกที่จะเห็นภูมิภาคมีมิตรภาพและความสามัคคี","การปลูกข้าวส่งออกเท่านั้น","ฤดูเก็บเกี่ยวของทุกประเทศ"],0,"รวงข้าวสื่อถึงมิตรภาพและความสามัคคีของประเทศสมาชิก"],
+["สีน้ำเงินบนธงอาเซียนสื่อถึงสิ่งใด",["สันติภาพและเสถียรภาพ","ความกล้าหาญ","ความบริสุทธิ์"],0,"สีน้ำเงินหมายถึงสันติภาพและเสถียรภาพ"],
+["สีแดงบนธงอาเซียนสื่อถึงสิ่งใด",["ความกล้าหาญและความก้าวหน้า","ความสงบสุข","ความเจริญรุ่งเรือง"],0,"สีแดงสื่อถึงความกล้าหาญและความก้าวหน้า"],
+["สีเหลืองบนธงอาเซียนสื่อถึงสิ่งใด",["ความเจริญรุ่งเรือง","สันติภาพ","ความกล้าหาญ"],0,"สีเหลืองหมายถึงความเจริญรุ่งเรือง"],
+["สีขาวบนธงอาเซียนสื่อถึงสิ่งใด",["ความบริสุทธิ์","ความสามัคคี","พลังอำนาจ"],0,"สีขาวสื่อถึงความบริสุทธิ์"],
+["การเรียนรู้เรื่องอาเซียนช่วยให้นักเรียนเป็นอย่างไร",["รู้จักเพื่อนบ้านในภูมิภาคและอยู่ร่วมกันอย่างเคารพซึ่งกันและกัน","ไม่ต้องสนใจวัฒนธรรมของประเทศอื่น","แบ่งแยกผู้อื่นที่ไม่เหมือนตนเอง"],0,"การเรียนรู้อาเซียนช่วยให้เข้าใจความแตกต่างและเคารพเพื่อนบ้าน"]
+]},
+english:{title:"🇬🇧 ภาษาอังกฤษ — ผจญภัยในเมืองคำศัพท์ (English Town)",items:[
+["Which pronoun is used for one boy or one man?",["He","She","They"],0,"He ใช้แทนผู้ชายหนึ่งคน"],
+["Which pronoun is used for one girl or one woman?",["He","She","We"],1,"She ใช้แทนผู้หญิงหนึ่งคน"],
+['Complete the sentence: "I ___ a student."',["am","is","are"],0,"I am a student. แปลว่า ฉันเป็นนักเรียน"],
+['Complete the sentence: "She ___ my sister."',["am","is","are"],1,"She is my sister. แปลว่า เธอเป็นพี่สาวหรือน้องสาวของฉัน"],
+['Complete the sentence: "They ___ my parents."',["am","is","are"],2,"They are my parents. แปลว่า พวกเขาเป็นพ่อแม่ของฉัน"],
+["Which word is a part of My body (Unit 5)?",["Ear","Father","School"],0,"Ear แปลว่า หู เป็นส่วนหนึ่งของร่างกาย"],
+["Who is a member of My Family (Unit 6)?",["Grandmother","Nose","Library"],0,"Grandmother แปลว่า คุณยายหรือคุณย่า"],
+["Which word relates to Senses (Extra 3)?",["Smell","Park","Brother"],0,"Smell แปลว่า กลิ่น หรือการดมกลิ่น"],
+["Which word is a Place (Extra 3)?",["Park","Eye","Mother"],0,"Park แปลว่า สวนสาธารณะ เป็นสถานที่"],
+['In Unit 3: Where are your books?, what does the question "Where are your books?" ask about?',["The place/location of the books","The color of the books","The price of the books"],0,"ถามถึงสถานที่หรือตำแหน่งที่หนังสืออยู่"]
+]}
+};
+
+let subjectKey="", questionIndex=0, points=0, hasAnswered=false;
+function openGame(key){subjectKey=key;questionIndex=0;points=0;document.getElementById("home").classList.add("hidden");document.getElementById("gamePanel").classList.remove("hidden");document.getElementById("subjectTag").textContent=bank[key].title;document.getElementById("quizArea").classList.remove("hidden");document.getElementById("resultArea").classList.add("hidden");renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}
+function renderQuestion(){hasAnswered=false;const item=bank[subjectKey].items[questionIndex];document.getElementById("count").textContent=`ข้อ ${questionIndex+1} / 10`;document.getElementById("score").textContent=`⭐ คะแนน ${points}`;document.getElementById("progress").style.width=`${questionIndex*10}%`;document.getElementById("mission").textContent=`🌟 ภารกิจที่ ${questionIndex+1}`;document.getElementById("question").textContent=item[0];document.getElementById("feedback").className="feedback";document.getElementById("feedback").textContent="";document.getElementById("next").classList.add("hidden");const area=document.getElementById("answers");area.innerHTML="";item[1].forEach((choice,i)=>{const b=document.createElement("button");b.className="answer";const l=document.createElement("span");l.className="letter";l.textContent=["ก","ข","ค"][i];const t=document.createElement("span");t.textContent=choice;b.append(l,t);b.onclick=()=>choose(i);area.appendChild(b);});}
+function choose(i){if(hasAnswered)return;hasAnswered=true;const item=bank[subjectKey].items[questionIndex],buttons=document.querySelectorAll(".answer"),fb=document.getElementById("feedback");buttons.forEach((b,n)=>{b.disabled=true;if(n===item[2])b.classList.add("correct");if(n===i&&i!==item[2])b.classList.add("wrong");});if(i===item[2]){points++;fb.textContent="🎉 ถูกต้อง! "+item[3];fb.className="feedback show good";}else{fb.textContent="💡 ยังไม่ถูกนะ คำตอบที่ถูกคือ "+["ก","ข","ค"][item[2]]+" — "+item[3];fb.className="feedback show bad";}document.getElementById("score").textContent=`⭐ คะแนน ${points}`;const next=document.getElementById("next");next.textContent=questionIndex===9?"ดูผลคะแนน 🏆":"ข้อต่อไป →";next.classList.remove("hidden");}
+function nextQuestion(){if(!hasAnswered)return;questionIndex++;if(questionIndex<10)renderQuestion();else showResult();}
+document.getElementById("next").onclick=nextQuestion;
+function showResult(){document.getElementById("quizArea").classList.add("hidden");document.getElementById("resultArea").classList.remove("hidden");document.getElementById("progress").style.width="100%";document.getElementById("finalScore").textContent=`${points}/10`;let title,msg,emoji,stars;if(points===10){title="สุดยอด! เก่งมาก";msg="ตอบถูกทุกข้อเลย เป็นดาวเด่นประจำวิชานี้!";emoji="🏆";stars="⭐⭐⭐⭐⭐";}else if(points>=8){title="ยอดเยี่ยม!";msg="ทำได้ดีมาก อีกนิดเดียวก็เต็ม 10 คะแนนแล้ว";emoji="🥇";stars="⭐⭐⭐⭐";}else if(points>=5){title="เก่งมากที่พยายาม";msg="ลองทบทวนคำอธิบาย แล้วกลับมาทำใหม่ได้เลย";emoji="🌟";stars="⭐⭐⭐";}else{title="อย่าเพิ่งยอมแพ้นะ";msg="การฝึกฝนทำให้เราเก่งขึ้น ลองเล่นอีกครั้งนะ";emoji="💪";stars="⭐⭐";}document.getElementById("resultTitle").textContent=title;document.getElementById("resultText").textContent=msg;document.getElementById("resultEmoji").textContent=emoji;document.getElementById("stars").textContent=stars;document.getElementById("count").textContent="จบภารกิจแล้ว";document.getElementById("score").textContent=`⭐ คะแนน ${points}`;}
+function restartGame(){openGame(subjectKey);}
+function goHome(){document.getElementById("gamePanel").classList.add("hidden");document.getElementById("home").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+</script>
+</body>
+</html>
